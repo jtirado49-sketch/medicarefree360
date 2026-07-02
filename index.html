@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JT Solutions – Medicare Advantage Plans | FL, TX, AR, SC</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a2840; background: #f8faff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    :root {
+      --navy: #0a2d5e; --blue: #1565c0; --sky: #1e88e5;
+      --gold: #f9a825; --light: #e3f2fd; --white: #ffffff;
+      --gray: #f4f6fb; --text: #1a2840; --muted: #5a6a85;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .section-title { font-size: clamp(1.6rem,3vw,2.3rem); font-weight: 700; color: var(--navy); text-align: center; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 1.05rem; margin-bottom: 48px; }
+    .badge { display: inline-block; background: var(--gold); color: var(--navy); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; }
+
+    /* Top Bar */
+    .topbar { background: var(--navy); color: #b0c4de; font-size: .82rem; padding: 8px 0; text-align: center; }
+    .topbar a { color: var(--gold); font-weight: 600; }
+
+    /* Header */
+    header { background: var(--white); border-bottom: 2px solid var(--light); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(10,45,94,.08); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 46px; height: 46px; background: linear-gradient(135deg,var(--blue),var(--sky)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; font-weight: 900; }
+    .logo-text { font-size: 1.25rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .logo-text span { color: var(--blue); }
+    .logo-sub { font-size: .72rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+    nav a { margin-left: 28px; font-size: .9rem; font-weight: 600; color: var(--text); transition: color .2s; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta { background: var(--blue); color: white !important; padding: 9px 22px; border-radius: 25px; transition: background .2s !important; }
+    .nav-cta:hover { background: var(--navy) !important; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg,var(--navy) 0%,#1040a0 60%,var(--sky) 100%); color: white; padding: 90px 0 80px; position: relative; overflow: hidden; }
+    .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,.06); border-radius:50%; }
+    .hero::after { content:''; position:absolute; bottom:-100px; left:-60px; width:320px; height:320px; background:rgba(255,255,255,.04); border-radius:50%; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center; }
+    .hero-eyebrow { background:rgba(255,255,255,.15); display:inline-block; padding:5px 16px; border-radius:20px; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:22px; border:1px solid rgba(255,255,255,.3); }
+    .hero h1 { font-size: clamp(2rem,4.5vw,3.1rem); font-weight: 800; line-height: 1.2; margin-bottom: 22px; }
+    .hero h1 span { color: var(--gold); }
+    .hero-desc { font-size: 1.12rem; color: rgba(255,255,255,.85); margin-bottom: 36px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); font-weight: 700; font-size: 1rem; padding: 15px 34px; border-radius: 30px; border: none; cursor: pointer; transition: transform .2s,box-shadow .2s; box-shadow: 0 4px 18px rgba(249,168,37,.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(249,168,37,.5); }
+    .btn-outline { background: transparent; color: white; font-weight: 700; font-size: 1rem; padding: 14px 30px; border-radius: 30px; border: 2px solid rgba(255,255,255,.5); cursor: pointer; transition: border-color .2s,background .2s; }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,.1); }
+    .hero-stats { display: flex; gap: 28px; margin-top: 42px; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: .78rem; color: rgba(255,255,255,.7); margin-top: 4px; }
+
+    /* Hero Card */
+    .hero-card { background: white; border-radius: 20px; padding: 36px 32px; box-shadow: 0 20px 60px rgba(0,0,0,.25); color: var(--text); position: relative; z-index: 1; }
+    .hero-card h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .hero-card p { font-size: .9rem; color: var(--muted); margin-bottom: 22px; }
+    .hero-card .check-list { list-style: none; margin-bottom: 24px; }
+    .hero-card .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; margin-bottom: 10px; }
+    .check-list .icon { flex-shrink:0; width:22px; height:22px; background:#e8f5e9; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#2e7d32; font-size:.75rem; font-weight:700; }
+    .states-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .state-pill { background: var(--light); color: var(--blue); font-size: .8rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; }
+
+    /* Trust Bar */
+    .trust-bar { background: var(--white); border-top: 1px solid #e3eaf5; border-bottom: 1px solid #e3eaf5; padding: 22px 0; }
+    .trust-inner { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    .trust-item .t-icon { font-size: 1.4rem; }
+
+    /* Benefits */
+    .benefits { padding: 80px 0; background: var(--gray); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 24px; }
+    .benefit-card { background: white; border-radius: 16px; padding: 32px 28px; box-shadow: 0 2px 16px rgba(10,45,94,.07); transition: transform .2s,box-shadow .2s; border-top: 4px solid transparent; }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(10,45,94,.13); border-top-color: var(--blue); }
+    .benefit-icon { width: 56px; height: 56px; background: var(--light); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 18px; }
+    .benefit-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .benefit-card p { font-size: .92rem; color: var(--muted); line-height: 1.7; }
+
+    /* How It Works */
+    .how { padding: 80px 0; background: white; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 32px; }
+    .step { text-align: center; padding: 0 16px; }
+    .step-num { width:60px; height:60px; background:linear-gradient(135deg,var(--blue),var(--sky)); color:white; font-size:1.4rem; font-weight:800; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; box-shadow:0 6px 20px rgba(21,101,192,.3); }
+    .step h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step p { font-size: .9rem; color: var(--muted); }
+
+    /* Coverage */
+    .coverage { padding: 80px 0; background: var(--navy); color: white; }
+    .coverage .section-title { color: white; }
+    .coverage .section-sub { color: rgba(255,255,255,.7); }
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 24px; }
+    .state-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 16px; padding: 30px 24px; text-align: center; transition: background .2s; }
+    .state-card:hover { background: rgba(255,255,255,.14); }
+    .state-flag { font-size: 2.8rem; margin-bottom: 12px; }
+    .state-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .state-card p { font-size: .88rem; color: rgba(255,255,255,.65); }
+
+    /* Contact */
+    .contact-section { padding: 80px 0; background: var(--gray); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h2 { font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 700; color: var(--navy); margin-bottom: 16px; line-height: 1.25; }
+    .contact-info p { color: var(--muted); font-size: 1rem; margin-bottom: 32px; line-height: 1.7; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .cd-icon { width:48px; height:48px; background:var(--light); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    .contact-detail h4 { font-size:.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px; }
+    .contact-detail p { font-size:1rem; font-weight:600; color:var(--navy); margin:0; }
+    .contact-detail a { color: var(--blue); }
+
+    /* Form */
+    .form-card { background: white; border-radius: 20px; padding: 40px 36px; box-shadow: 0 4px 30px rgba(10,45,94,.1); }
+    .form-card h3 { font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-card .form-sub { font-size: .88rem; color: var(--muted); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .84rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .form-group label .opt { font-weight: 400; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:12px 16px; border:2px solid #dde6f5; border-radius:10px; font-size:.95rem; color:var(--text); background:#f8faff; transition:border-color .2s,box-shadow .2s; outline:none; font-family:inherit; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(21,101,192,.12); background:white; }
+    .consent-box { background:#f0f4ff; border:1px solid #c5d5f5; border-radius:12px; padding:18px; margin-bottom:22px; }
+    .consent-check { display: flex; align-items: flex-start; gap: 12px; }
+    .consent-check input[type="checkbox"] { width:20px; height:20px; accent-color:var(--blue); flex-shrink:0; margin-top:2px; }
+    .consent-check label { font-size:.82rem; color:var(--muted); line-height:1.6; cursor:pointer; }
+    .consent-check label strong { color: var(--navy); }
+    .form-submit { width:100%; background:linear-gradient(135deg,var(--blue),var(--sky)); color:white; border:none; padding:16px; border-radius:12px; font-size:1.05rem; font-weight:700; cursor:pointer; transition:transform .2s,box-shadow .2s; box-shadow:0 4px 18px rgba(21,101,192,.3); }
+    .form-submit:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(21,101,192,.4); }
+    .form-note { font-size:.75rem; color:var(--muted); text-align:center; margin-top:12px; line-height:1.5; }
+
+    /* FAQ */
+    .faq { padding: 80px 0; background: white; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(440px,1fr)); gap: 20px; }
+    .faq-item { border: 1px solid #dde6f5; border-radius: 14px; padding: 24px 28px; }
+    .faq-item h4 { font-size: .98rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .faq-item p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+    /* Disclaimer */
+    .disclaimer { background: #fff8e1; border-top: 3px solid var(--gold); padding: 32px 0; }
+    .disclaimer p { font-size: .78rem; color: #5a4a00; line-height: 1.7; text-align: center; max-width: 900px; margin: 0 auto 8px; }
+    .disclaimer p strong { color: #3a3000; }
+
+    /* Footer */
+    footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 48px 0 28px; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 36px; }
+    .footer-brand p { font-size: .88rem; margin-top: 14px; line-height: 1.7; max-width: 300px; }
+    footer h4 { color: white; font-size: .92rem; font-weight: 700; margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: .88rem; color: rgba(255,255,255,.6); transition: color .2s; }
+    footer ul li a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .78rem; }
+
+    /* Responsive */
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { max-width: 480px; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+    @media(max-width:640px) {
+      .hero { padding: 60px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  📞 Call us: <a href="tel:7866715760">786-671-5760</a> &nbsp;|&nbsp; Serving FL · TX · AR · SC &nbsp;|&nbsp; <a href="mailto:jtsolutions160@gmail.com">jtsolutions160@gmail.com</a>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">JT</div>
+        <div>
+          <div class="logo-text">JT <span>Solutions</span></div>
+          <div class="logo-sub">Medicare Benefits Advisors</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#benefits">Benefits</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact" class="nav-cta">Get a Free Quote</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">✦ Medicare Advantage Plans 2026</div>
+        <h1>Better Coverage,<br /><span>Better Health</span><br />at Age 65 &amp; Beyond</h1>
+        <p class="hero-desc">Discover Medicare Advantage plans designed for your needs — with extra benefits, lower costs, and local support across Florida, Texas, Arkansas, and South Carolina.</p>
+        <div class="hero-actions">
+          <a href="#contact"><button class="btn-primary">🛡️ Get My Free Quote</button></a>
+          <a href="#benefits"><button class="btn-outline">Learn About Benefits</button></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Monthly Premium<br />Plans Available</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">States<br />Covered</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free<br />Consultation</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Is Medicare Advantage right for you?</h3>
+        <p>Check off what matters most to you:</p>
+        <ul class="check-list">
+          <li><span class="icon">✓</span>Lower out-of-pocket costs vs. Original Medicare</li>
+          <li><span class="icon">✓</span>Prescription drug coverage (Part D) included</li>
+          <li><span class="icon">✓</span>Dental, vision &amp; hearing benefits</li>
+          <li><span class="icon">✓</span>Fitness &amp; wellness programs</li>
+          <li><span class="icon">✓</span>Over-the-counter (OTC) allowance</li>
+          <li><span class="icon">✓</span>Transportation to medical appointments</li>
+        </ul>
+        <div class="states-row">
+          <span class="state-pill">🌴 Florida</span>
+          <span class="state-pill">⭐ Texas</span>
+          <span class="state-pill">💎 Arkansas</span>
+          <span class="state-pill">🌿 S. Carolina</span>
+        </div>
+        <a href="#contact"><button class="btn-primary" style="width:100%">Check My Eligibility →</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item"><span class="t-icon">🏅</span> Licensed Medicare Advisors</div>
+      <div class="trust-item"><span class="t-icon">🔒</span> CMS-Compliant &amp; Regulated</div>
+      <div class="trust-item"><span class="t-icon">📞</span> Personalized 1-on-1 Guidance</div>
+      <div class="trust-item"><span class="t-icon">🆓</span> 100% Free Consultation</div>
+      <div class="trust-item"><span class="t-icon">⚡</span> Same-Day Response</div>
+    </div>
+  </div>
+</div>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="badge">Plan Benefits</div>
+    <h2 class="section-title">What Medicare Advantage Covers</h2>
+    <p class="section-sub">Go beyond Original Medicare with comprehensive benefits that protect your health and your wallet.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">💊</div><h3>Prescription Drug Coverage</h3><p>Most Medicare Advantage plans include Part D drug coverage, helping you manage medication costs with convenient formularies and mail-order options.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🦷</div><h3>Dental, Vision &amp; Hearing</h3><p>Routine dental cleanings, eye exams, glasses, hearing aids, and more — benefits not covered under Original Medicare Parts A &amp; B.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🏥</div><h3>Hospital &amp; Medical Coverage</h3><p>All benefits of Original Medicare (Parts A &amp; B), with annual out-of-pocket maximums that protect you from unlimited costs.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🏃</div><h3>Fitness &amp; Wellness Programs</h3><p>Many plans include SilverSneakers® or similar gym memberships, fitness classes, and wellness resources to keep you active.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🛒</div><h3>Over-the-Counter (OTC) Allowance</h3><p>Receive a quarterly allowance for eligible OTC health products — vitamins, bandages, cold medicine, and more — at no extra cost.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🚗</div><h3>Transportation Benefits</h3><p>Get rides to and from medical appointments, pharmacies, and health-related destinations so nothing stands between you and care.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🏠</div><h3>In-Home Support Services</h3><p>Select plans offer in-home health aides, meal delivery after a hospital stay, and support services to help you stay independent.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">📱</div><h3>Telehealth &amp; 24/7 Nurse Line</h3><p>Access virtual doctor visits, round-the-clock nurse advice lines, and remote monitoring tools — care when and where you need it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="badge">The Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Finding the right Medicare Advantage plan is simple with JT Solutions by your side.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Fill Out Our Form</h3><p>Share your name, age, and a few details. Your information is confidential and protected.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Free Consultation</h3><p>A licensed JT Solutions advisor calls you to review your health needs and budget — at no cost.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Compare Plans</h3><p>We show you side-by-side plan options available in your county so you can make an informed choice.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Enroll &amp; Relax</h3><p>We guide you through enrollment — quickly, clearly, and with ongoing support after you're covered.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- State Coverage -->
+<section class="coverage" id="coverage">
+  <div class="container">
+    <div class="badge" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)">Service Area</div>
+    <h2 class="section-title">States We Serve</h2>
+    <p class="section-sub">JT Solutions proudly helps Medicare-eligible residents in four great states find the coverage they deserve.</p>
+    <div class="states-grid">
+      <div class="state-card"><div class="state-flag">🌴</div><h3>Florida</h3><p>Extensive Medicare Advantage options across Miami-Dade, Broward, Palm Beach, and all Florida counties.</p></div>
+      <div class="state-card"><div class="state-flag">⭐</div><h3>Texas</h3><p>Competitive plans across Houston, Dallas, San Antonio, Austin and throughout the Lone Star State.</p></div>
+      <div class="state-card"><div class="state-flag">💎</div><h3>Arkansas</h3><p>Affordable Medicare Advantage plans serving Little Rock, Fort Smith, Fayetteville, and all Arkansas communities.</p></div>
+      <div class="state-card"><div class="state-flag">🌿</div><h3>South Carolina</h3><p>Quality coverage options across Charleston, Columbia, Greenville, and every corner of South Carolina.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="badge">Common Questions</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Get answers to the most common questions about Medicare Advantage.</p>
+    <div class="faq-grid">
+      <div class="faq-item"><h4>What is Medicare Advantage (Part C)?</h4><p>Medicare Advantage is an alternative way to receive your Medicare benefits through a private insurance company approved by Medicare. These plans must cover everything Original Medicare covers, and most include extra benefits like dental, vision, and prescription drugs.</p></div>
+      <div class="faq-item"><h4>When can I enroll in Medicare Advantage?</h4><p>You can enroll when you first become eligible for Medicare (usually turning 65), during the Annual Enrollment Period (Oct 15 – Dec 7), or during Special Enrollment Periods triggered by qualifying life events such as moving or losing other coverage.</p></div>
+      <div class="faq-item"><h4>What is the difference between Medicare Advantage and Original Medicare?</h4><p>Original Medicare (Parts A &amp; B) covers hospital and medical services. Medicare Advantage (Part C) bundles these with extra benefits like dental, vision, hearing, and prescriptions — often at $0 or lower monthly premiums.</p></div>
+      <div class="faq-item"><h4>Do I need to keep paying Part B premiums?</h4><p>Yes. You must continue paying your Medicare Part B premium even if you enroll in a Medicare Advantage plan. However, some Medicare Advantage plans offer a Part B premium reduction benefit that helps offset this cost.</p></div>
+      <div class="faq-item"><h4>Is there a cost for JT Solutions' consultation?</h4><p>Absolutely not. Our consultation service is 100% free of charge to you. We are licensed independent insurance agents who are compensated by the insurance carriers — never by you — so you always get unbiased guidance.</p></div>
+      <div class="faq-item"><h4>Is my personal information safe?</h4><p>Yes. We take your privacy seriously. Your information is used only to find the right plan for you and is handled in compliance with federal privacy laws and CMS marketing guidelines (42 C.F.R. § 422.2268).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / Form -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+
+      <div class="contact-info">
+        <div class="badge">Free Consultation</div>
+        <h2>Ready to Find Your Perfect Medicare Plan?</h2>
+        <p>Fill out the form and a JT Solutions licensed agent will contact you to walk you through your Medicare Advantage options. No obligation, no pressure.</p>
+
+        <div class="contact-detail">
+          <div class="cd-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:7866715760">786-671-5760</a></p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:jtsolutions160@gmail.com">jtsolutions160@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📍</div>
+          <div>
+            <h4>Service Area</h4>
+            <p>Florida · Texas · Arkansas · South Carolina</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Request Your Free Consultation</h3>
+        <p class="form-sub">Complete the form below and we'll reach out within one business day.</p>
+
+        <!-- SUCCESS MESSAGE (shown after form submit) -->
+        <div id="form-success" style="display:none; text-align:center; padding:40px 20px;">
+          <div style="width:80px;height:80px;background:linear-gradient(135deg,#1565c0,#1e88e5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 20px;color:white;">✓</div>
+          <h3 style="color:#0a2d5e;font-size:1.6rem;margin-bottom:12px;">Request Received!</h3>
+          <p style="color:#5a6a85;margin-bottom:16px;">Thank you! A licensed JT Solutions advisor will contact you within <strong>1 business day</strong>.</p>
+          <p style="color:#5a6a85;font-size:.9rem;">Call us: <a href="tel:7866715760" style="color:#1565c0;font-weight:700;">786-671-5760</a> &nbsp;|&nbsp; <a href="mailto:jtsolutions160@gmail.com" style="color:#1565c0;font-weight:700;">jtsolutions160@gmail.com</a></p>
+        </div>
+
+        <!-- Netlify form: on success Netlify redirects back to /?success=1 -->
+        <form id="consult-form" name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?success=1#contact">
+          <input type="hidden" name="form-name" value="consultation" />
+          <p style="display:none"><label>Do not fill this out: <input name="bot-field" /></label></p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name <span style="color:red">*</span></label>
+              <input type="text" id="fname" name="first_name" placeholder="First name" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name <span style="color:red">*</span></label>
+              <input type="text" id="lname" name="last_name" placeholder="Last name" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age <span style="color:red">*</span></label>
+              <input type="number" id="age" name="age" placeholder="e.g. 65" min="64" max="110" required />
+            </div>
+            <div class="form-group">
+              <label for="state">State <span style="color:red">*</span></label>
+              <select id="state" name="state" required>
+                <option value="">Select your state</option>
+                <option value="FL">Florida</option>
+                <option value="TX">Texas</option>
+                <option value="AR">Arkansas</option>
+                <option value="SC">South Carolina</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span style="color:red">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="(XXX) XXX-XXXX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span style="color:red">*</span></label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mbi">Medicare Number (MBI) <span class="opt">(Optional)</span></label>
+            <input type="text" id="mbi" name="medicare_id" placeholder="e.g. 1EG4-TE5-MK72" maxlength="14" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Main concerns? <span class="opt">(Optional)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="e.g. prescription costs, dental, keeping my doctor…"></textarea>
+          </div>
+
+          <div class="consent-box">
+            <div class="consent-check">
+              <input type="checkbox" id="consent" name="consent" value="yes" required />
+              <label for="consent">
+                <strong>I give my express written consent</strong> to JT Solutions (jtsolutions160@gmail.com · 786-671-5760) to contact me by telephone, email, or text regarding Medicare Advantage (Part C) and/or Medicare Prescription Drug Plans (Part D). I understand I am not required to provide consent as a condition of purchasing any product or service, and may revoke consent at any time. <strong>By submitting, I confirm I have read and agree to these terms</strong>, in compliance with CMS marketing guidelines (42 C.F.R. § 422.2268).
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit">Send My Free Consultation Request →</button>
+          <p class="form-note">🔒 Your information is private and secure. We do not sell your data.<br />JT Solutions is a licensed independent insurance agency. Medicare has neither reviewed nor endorsed this information.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CMS Disclaimer -->
+<div class="disclaimer">
+  <div class="container">
+    <p><strong>IMPORTANT DISCLAIMER:</strong> JT Solutions is an independent, licensed insurance agency. We are not affiliated with or endorsed by the U.S. government, the Centers for Medicare &amp; Medicaid Services (CMS), the Social Security Administration, or any federal agency. Medicare has neither reviewed nor endorsed this information.</p>
+    <p>Medicare Advantage and Prescription Drug plans are offered by private insurance companies that contract with Medicare. Benefits, premiums, and cost-sharing may change each year on January 1. Not all plans are available in all areas.</p>
+    <p>This is a solicitation of insurance. Please contact <strong>Medicare.gov</strong> or <strong>1-800-MEDICARE (1-800-633-4227)</strong> to get information on all of your options. TTY: 1-877-486-2048.</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">JT</div>
+          <div>
+            <div class="logo-text">JT <span style="color:#1e88e5">Solutions</span></div>
+            <div class="logo-sub" style="color:rgba(255,255,255,.5)">Medicare Benefits Advisors</div>
+          </div>
+        </div>
+        <p>Helping seniors in Florida, Texas, Arkansas, and South Carolina navigate Medicare Advantage with confidence. Licensed, independent, and always on your side.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#benefits">Plan Benefits</a></li>
+          <li><a href="#coverage">State Coverage</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="tel:7866715760">📞 786-671-5760</a></li>
+          <li><a href="mailto:jtsolutions160@gmail.com">✉️ jtsolutions160@gmail.com</a></li>
+          <li style="color:rgba(255,255,255,.5);font-size:.88rem;">FL · TX · AR · SC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 JT Solutions. All rights reserved. Licensed Independent Insurance Agency.</span>
+      <span>Medicare has neither reviewed nor endorsed this information.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  if (window.location.search.indexOf('success=1') !== -1) {
+    document.getElementById('consult-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
